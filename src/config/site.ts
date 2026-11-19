@@ -70,7 +70,7 @@ export const site: SiteConfig = {
       name: 'Tools',
       links: [
         { name: 'Matrix', url: 'https://m.uk.uy/', icon: PhChatsCircle },
-        { name: 'Code', url: 'https://code.ialue.com/', icon: PhCode },
+        { name: 'Code', url: 'https://code.uk.cd/', icon: PhCode },
         { name: 'Dev', url: 'https://dev.uk.cd/', icon: PhGitBranch },
         { name: '2FA', url: 'https://2fa.pgp.im/', icon: PhShieldCheck },
       ],
