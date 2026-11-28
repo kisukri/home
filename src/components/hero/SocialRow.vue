@@ -51,6 +51,7 @@ const isExternal = (url: string) => /^https?:/.test(url)
 .icon {
   width: 1.15rem;
   height: 1.15rem;
+  overflow: visible;
 }
 
 .item:hover,

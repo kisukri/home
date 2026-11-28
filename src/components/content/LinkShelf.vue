@@ -176,6 +176,7 @@ function onTabKey(e: KeyboardEvent) {
   transition:
     opacity 0.45s var(--ease),
     color 0.45s var(--ease);
+  overflow: visible;
 }
 
 .name {
