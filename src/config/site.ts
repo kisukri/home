@@ -1,8 +1,9 @@
 import type { SiteConfig } from './types'
 
 import SiGithub from '~icons/simple-icons/github'
-import SiBilibili from '~icons/simple-icons/bilibili'
+import SiForgejo from '~icons/simple-icons/forgejo'
 import SiX from '~icons/simple-icons/x'
+import SiSteam from '~icons/simple-icons/steam'
 import SiTelegram from '~icons/simple-icons/telegram'
 import PhEnvelope from '~icons/ph/envelope-simple-duotone'
 import PhCoffee from '~icons/ph/coffee-duotone'
@@ -47,9 +48,9 @@ export const site: SiteConfig = {
 
   social: [
     { name: 'GitHub', tip: '去 GitHub 看看', url: 'https://github.com/kisukri', icon: SiGithub },
-    { name: 'BiliBili', tip: '(゜-゜)つロ 干杯 ~', url: 'https://bilibili.wiki/', icon: SiBilibili },
-    { name: 'Email', tip: '来封 Email ~', url: 'mailto:me@ialue.com', icon: PhEnvelope },
-    { name: 'X', tip: '你懂的 ~', url: 'https://twitter.com/AS25085', icon: SiX },
+    { name: 'X', tip: '还我小蓝鸟!!', url: 'https://x.com/kisukri_ovo', icon: SiX },
+    { name: 'Steam', tip: '一起玩 ~', url: 'https://steamcommunity.com/id/kisukri/', icon: SiSteam },
+    { name: 'Email', tip: '来封 Email ~', url: 'mailto:i@uk.cd', icon: PhEnvelope },
     { name: 'Telegram', tip: 'PM ~', url: 'https://t.me/AS56367', icon: SiTelegram },
     { name: 'Donate', tip: '支持一下 ~', url: 'https://uk.cd/pay', icon: PhCoffee },
   ],
@@ -71,6 +72,7 @@ export const site: SiteConfig = {
       links: [
         { name: 'Matrix', url: 'https://m.uk.uy/', icon: PhChatsCircle },
         { name: 'Code', url: 'https://code.uk.cd/', icon: PhCode },
+        { name: 'Git', url: 'https://git.ialue.com/', icon: SiForgejo },
         { name: 'Dev', url: 'https://dev.uk.cd/', icon: PhGitBranch },
         { name: '2FA', url: 'https://2fa.pgp.im/', icon: PhShieldCheck },
       ],
