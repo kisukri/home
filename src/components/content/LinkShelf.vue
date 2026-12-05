@@ -1,12 +1,53 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import PhCaretLeft from '~icons/ph/caret-left-bold'
+import PhCaretRight from '~icons/ph/caret-right-bold'
 import { site } from '@/config/site'
 
 const groups = site.linkGroups
 const active = ref(0)
 const current = computed(() => groups[active.value] ?? groups[0])
 
-const columns = Math.max(1, ...groups.map((g) => g.links.length))
+const MAX_COLUMNS = 6
+const columns = Math.min(MAX_COLUMNS, Math.max(1, ...groups.map((g) => g.links.length)))
+
+const overflowing = computed(() => (current.value?.links.length ?? 0) > MAX_COLUMNS)
+const rail = ref<HTMLElement | null>(null)
+const atStart = ref(true)
+const atEnd = ref(true)
+
+function measure() {
+  const el = rail.value
+  if (!el) return
+  atStart.value = el.scrollLeft <= 1
+  atEnd.value = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
+}
+
+function page(direction: 1 | -1) {
+  const el = rail.value
+  if (!el) return
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollBy({ left: direction * el.clientWidth, behavior: smooth ? 'smooth' : 'auto' })
+}
+
+function onWheel(e: WheelEvent) {
+  const el = rail.value
+  if (!el || !overflowing.value || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+  if ((e.deltaY > 0 && atEnd.value) || (e.deltaY < 0 && atStart.value)) return
+  e.preventDefault()
+  el.scrollLeft += e.deltaY
+}
+
+watch(current, async () => {
+  await nextTick()
+  if (rail.value) rail.value.scrollLeft = 0
+  measure()
+})
+onMounted(() => {
+  measure()
+  window.addEventListener('resize', measure)
+})
+onBeforeUnmount(() => window.removeEventListener('resize', measure))
 const tabbed = groups.length > 1
 const tablist = ref<HTMLElement | null>(null)
 
@@ -50,11 +91,31 @@ function onTabKey(e: KeyboardEvent) {
 
     <div
       id="link-panel"
+      class="panes"
       :role="tabbed ? 'tabpanel' : undefined"
       :aria-labelledby="tabbed ? `tab-${active}` : undefined"
     >
-      <Transition name="swap" mode="out-in">
-        <ul v-if="current" :key="current.name" class="grid">
+      <button
+        v-if="overflowing"
+        class="nav prev"
+        type="button"
+        aria-label="往前看"
+        tabindex="-1"
+        :disabled="atStart"
+        @click="page(-1)"
+      >
+        <PhCaretLeft aria-hidden="true" />
+      </button>
+      <Transition name="swap" mode="out-in" @after-enter="measure">
+        <ul
+          v-if="current"
+          :key="current.name"
+          ref="rail"
+          class="grid"
+          :class="{ rail: overflowing, 'at-start': atStart, 'at-end': atEnd }"
+          @scroll.passive="measure"
+          @wheel="onWheel"
+        >
           <li v-for="(link, i) in current.links" :key="link.url" :style="{ '--i': i }">
             <a class="item" :href="link.url" target="_blank" rel="noopener noreferrer">
               <span class="bubble">
@@ -65,6 +126,17 @@ function onTabKey(e: KeyboardEvent) {
           </li>
         </ul>
       </Transition>
+      <button
+        v-if="overflowing"
+        class="nav next"
+        type="button"
+        aria-label="往后看"
+        tabindex="-1"
+        :disabled="atEnd"
+        @click="page(1)"
+      >
+        <PhCaretRight aria-hidden="true" />
+      </button>
     </div>
   </section>
 </template>
@@ -125,6 +197,10 @@ function onTabKey(e: KeyboardEvent) {
   box-shadow: var(--glow);
 }
 
+.panes {
+  position: relative;
+}
+
 .grid {
   list-style: none;
   margin: 0;
@@ -132,6 +208,86 @@ function onTabKey(e: KeyboardEvent) {
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--col));
   gap: var(--gap);
+}
+
+.grid.rail {
+  --fade: 3rem;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--col);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 14px 0 40px;
+  margin: -14px 0 -40px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
+.grid.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.grid.rail.at-start {
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+}
+
+.grid.rail.at-end {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+}
+
+.grid.rail.at-start.at-end {
+  mask-image: none;
+}
+
+.grid.rail li {
+  scroll-snap-align: start;
+}
+
+.nav {
+  position: absolute;
+  top: calc(clamp(38px, 11vw, 3.9rem) / 2);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: var(--veil);
+  transition:
+    opacity 0.3s var(--ease),
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.nav svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.nav:hover {
+  color: var(--ink);
+  background: var(--veil-strong);
+}
+
+.nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prev {
+  right: calc(100% + 0.8rem);
+}
+
+.next {
+  left: calc(100% + 0.8rem);
+}
+
+@media (hover: none), (max-width: 900px) {
+  .nav {
+    display: none;
+  }
 }
 
 .grid li {
@@ -233,6 +389,11 @@ function onTabKey(e: KeyboardEvent) {
   .head {
     flex-direction: column-reverse;
     gap: 22px;
+  }
+
+  .grid:not(.rail) {
+    grid-template-columns: repeat(auto-fit, var(--col));
+    justify-content: center;
   }
 }
 </style>

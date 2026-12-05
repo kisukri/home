@@ -14,13 +14,13 @@ test('link groups work as keyboard-operable tabs', async ({ page }) => {
   await expect(tabs.nth(1)).toBeFocused()
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1')
-  await expect(panel.getByRole('link', { name: 'Matrix' })).toBeVisible()
+  await expect(panel.getByRole('link', { name: 'Drive' })).toBeVisible()
 
   await page.keyboard.press('End')
   await page.keyboard.press('ArrowRight')
   await expect(tabs.nth(0)).toBeFocused()
   await page.keyboard.press('ArrowLeft')
-  await expect(tabs.nth(2)).toBeFocused()
+  await expect(tabs.nth(3)).toBeFocused()
 })
 
 test('the clock opens a panel that ticks every second and closes on Escape', async ({ page }) => {
@@ -114,4 +114,22 @@ test.describe('on a phone', () => {
     })
     expect(size).toBeGreaterThanOrEqual(44)
   })
+})
+
+test('the Core tab leads with the strongest self-hosted services', async ({ page }) => {
+  await page.goto('/')
+  await ready(page)
+  const tabs = page.locator('.tabs')
+  const before = await tabs.boundingBox()
+
+  await expect(page.getByRole('tab').first()).toHaveText('Core')
+  const panel = page.getByRole('tabpanel')
+  await expect(panel.getByRole('link', { name: 'Network' })).toHaveAttribute('href', 'https://bgp.tn/')
+  await expect(panel.getByRole('link', { name: 'Cloud' })).toHaveAttribute('href', 'https://cloud.ialue.com/')
+
+  await page.getByRole('tab', { name: 'Services' }).click()
+  await expect(panel.getByRole('link', { name: 'Drive' })).toHaveAttribute('href', 'https://pan.ialue.com/')
+  await expect(panel.getByRole('link', { name: 'Git' })).toHaveAttribute('href', 'https://git.ialue.com/')
+
+  expect((await tabs.boundingBox())?.y).toBe(before?.y)
 })

@@ -20,9 +20,11 @@ import PhChatsCircle from '~icons/ph/chats-circle-duotone'
 import PhShieldCheck from '~icons/ph/shield-check-duotone'
 import PhKey from '~icons/ph/key-duotone'
 import PhCode from '~icons/ph/code-duotone'
-import PhGitBranch from '~icons/ph/git-branch-duotone'
+import PhBriefcase from '~icons/ph/briefcase-duotone'
 import PhHeadphones from '~icons/ph/headphones-duotone'
 import PhGameController from '~icons/ph/game-controller-duotone'
+import PhFolderSimple from '~icons/ph/folder-simple-duotone'
+import PhCube from '~icons/ph/cube-duotone'
 
 export const site: SiteConfig = {
   name: 'Alue',
@@ -57,32 +59,39 @@ export const site: SiteConfig = {
 
   linkGroups: [
     {
-      name: 'Daily',
+      name: 'Core',
       links: [
         { name: 'Blog', url: 'https://blog.ialue.com/', icon: PhArticle },
-        { name: 'Status', url: 'https://s.uk.uy/', icon: PhHardDrives },
-        { name: 'Start', url: 'https://nav.ialue.com/', icon: PhCompass },
-        { name: 'Uptime', url: 'https://uptime.ialue.com/', icon: PhHeartbeat },
         { name: 'Network', url: 'https://bgp.tn/', icon: PhNetwork },
+        { name: 'Cloud', url: 'https://cloud.ialue.com/', icon: PhCube },
+        { name: 'Mail', url: 'https://mail.uk.cd/', icon: PhEnvelope },
+        { name: 'Matrix', url: 'https://m.uk.uy/', icon: PhChatsCircle },
+        { name: 'Status', url: 'https://s.uk.uy/', icon: PhHardDrives },
+      ],
+    },
+    {
+      name: 'Services',
+      links: [
+        { name: 'Drive', url: 'https://pan.ialue.com/', icon: PhFolderSimple },
+        { name: 'Git', url: 'https://git.ialue.com/', icon: SiForgejo },
+        { name: 'Uptime', url: 'https://uptime.ialue.com/', icon: PhHeartbeat },
         { name: 'PGP', url: 'https://pgp.im/', icon: PhKey },
+        { name: '2FA', url: 'https://2fa.pgp.im/', icon: PhShieldCheck },
       ],
     },
     {
       name: 'Tools',
       links: [
-        { name: 'Matrix', url: 'https://m.uk.uy/', icon: PhChatsCircle },
+        { name: 'Start', url: 'https://nav.ialue.com/', icon: PhCompass },
         { name: 'Code', url: 'https://code.uk.cd/', icon: PhCode },
-        { name: 'Git', url: 'https://git.ialue.com/', icon: SiForgejo },
-        { name: 'Dev', url: 'https://dev.uk.cd/', icon: PhGitBranch },
-        { name: '2FA', url: 'https://2fa.pgp.im/', icon: PhShieldCheck },
+        { name: 'Dev', url: 'https://dev.uk.cd/', icon: PhBriefcase },
       ],
     },
     {
-      name: 'More',
+      name: 'Misc',
       links: [
         { name: 'Home', url: 'https://uk.cd/', icon: PhHouse },
         { name: 'Profile', url: 'https://kisukri.com/', icon: PhUserCircle },
-        { name: 'Mail', url: 'https://mail.uk.cd/', icon: PhEnvelope },
         { name: 'Guestbook', url: 'https://lost.now.cc/', icon: PhChatDots },
         { name: 'Music', url: 'https://uk.uy/', icon: PhHeadphones },
         { name: 'Mikutap', url: 'https://miku.ialue.com/', icon: PhGameController },
